@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ternamente | Espaço Multidisciplinar</title>
+  
+  <!-- Fontes Google: Nunito & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome para ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+              navy: '#0a3656',
+            },
+            softBg: '#f8fcfe',
+          },
+          fontFamily: {
+            sans: ['"Nunito"', 'sans-serif'],
+            display: ['"Poppins"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(2, 132, 199, 0.12)',
+            'card': '0 4px 20px -2px rgba(12, 74, 110, 0.08)',
+            'floating': '0 20px 40px -15px rgba(2, 132, 199, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #f8fcfe;
+      color: #334155;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    @keyframes breatheGlow {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.35);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 35px 12px rgba(56, 189, 248, 0.25);
+      }
+    }
+
+    .animate-breathe {
+      animation: breatheGlow 7s ease-in-out infinite;
+    }
+
+    .sound-bar {
+      transition: height 0.15s ease-in-out;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .glass-header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(224, 242, 254, 0.8);
+    }
+
+    /* Cartões 3D Compactos e Modernos */
+    .flip-card-container {
+      perspective: 1000px;
+      height: 195px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card-container.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="selection:bg-brand-200 selection:text-brand-900">
+
+  <!-- ==================== HEADER / NAVEGAÇÃO ==================== -->
+  <header class="fixed top-0 left-0 w-full z-50 glass-header transition-all duration-300" id="mainHeader">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo Oficial -->
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <img src="logo.png" 
+               alt="Ternamente Espaço Multidisciplinar" 
+               class="h-14 w-auto object-contain rounded-full shadow-sm group-hover:scale-105 transition-transform"
+               onerror="this.style.display='none'; document.getElementById('logoFallback').classList.remove('hidden');">
+          
+          <div id="logoFallback" class="hidden w-12 h-12 rounded-full bg-gradient-to-tr from-brand-600 to-brand-400 flex items-center justify-center text-white shadow-md">
+            <i class="fas fa-heart text-xl"></i>
+          </div>
+
+          <div>
+            <span class="block font-display font-bold text-2xl tracking-tight text-brand-900 leading-none">ternamente</span>
+            <span class="block text-[11px] font-semibold tracking-widest uppercase text-brand-600 mt-0.5">espaço multidisciplinar</span>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#sobre" class="text-slate-600 hover:text-brand-600 font-medium text-sm transition-colors">Sobre</a>
+          <a href="#atuacao" class="text-slate-600 hover:text-brand-600 font-medium text-sm transition-colors">Atuação</a>
+          <a href="#escuta" class="text-slate-600 hover:text-brand-600 font-medium text-sm transition-colors flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-brand-500 animate-ping"></span>
+            Momento de Escuta
+          </a>
+          <a href="#espaco" class="text-slate-600 hover:text-brand-600 font-medium text-sm transition-colors">O Espaço</a>
+          <a href="#contato" class="text-slate-600 hover:text-brand-600 font-medium text-sm transition-colors">Contato</a>
+        </nav>
+
+        <!-- CTA WhatsApp Topo -->
+        <div class="hidden sm:flex items-center">
+          <a href="https://wa.me/5516991368960?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20atendimentos%20da%20Ternamente." 
+             target="_blank" 
+             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 text-white font-medium text-sm shadow-md shadow-brand-500/25 transition-all transform hover:-translate-y-0.5">
+            <i class="fab fa-whatsapp text-lg"></i>
+            <span>Agendar Acolhimento</span>
+          </a>
+        </div>
+
+        <!-- Botão Mobile Menu -->
+        <button id="mobileMenuBtn" aria-label="Abrir menu" class="md:hidden text-slate-700 hover:text-brand-600 p-2 rounded-lg">
+          <i class="fas fa-bars text-xl" id="menuIcon"></i>
+        </button>
+      </div>
+
+      <!-- Menu Mobile Dropdown -->
+      <div id="mobileMenu" class="hidden md:hidden pb-6 pt-2 border-t border-sky-100 flex flex-col gap-4">
+        <a href="#sobre" class="mobile-nav-link text-slate-700 hover:text-brand-600 font-medium py-1">Sobre Nós</a>
+        <a href="#atuacao" class="mobile-nav-link text-slate-700 hover:text-brand-600 font-medium py-1">Áreas de Atuação</a>
+        <a href="#escuta" class="mobile-nav-link text-slate-700 hover:text-brand-600 font-medium py-1">Momento de Escuta</a>
+        <a href="#espaco" class="mobile-nav-link text-slate-700 hover:text-brand-600 font-medium py-1">Nosso Espaço</a>
+        <a href="#contato" class="mobile-nav-link text-slate-700 hover:text-brand-600 font-medium py-1">Localização & Contato</a>
+        <a href="https://wa.me/5516991368960?text=Ol%C3%A1!%20Gostaria%20de%20um%20acolhimento." target="_blank" class="w-full text-center py-3 rounded-full bg-brand-600 text-white font-medium flex items-center justify-center gap-2">
+          <i class="fab fa-whatsapp"></i>
+          <span>Falar pelo WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="inicio" class="pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-softBg">
+    <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-gradient-to-br from-brand-200/40 via-brand-100/30 to-transparent rounded-full blur-3xl -z-10 pointer-events-none"></div>
+    <div class="absolute -bottom-20 -right-20 w-96 h-96 bg-brand-200/30 rounded-full blur-2xl -z-10 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-brand-200 shadow-sm text-brand-700 text-xs sm:text-sm font-semibold mb-6">
+            <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+            Um refúgio seguro para sua saúde emocional
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-5xl font-bold text-slate-900 leading-tight mb-5 tracking-tight">
+            Cuidar, desenvolver e transformar <br class="hidden sm:inline">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-brand-500 to-sky-600">
+              em todas as fases da vida
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 mb-8 font-normal leading-relaxed">
+            Bem-vindo(a) à <strong>Ternamente</strong>. Um espaço multidisciplinar pensado para acolher suas singularidades com respeito, gentileza e embasamento científico. Respire fundo: você não precisa passar por isso sozinho(a).
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="https://wa.me/5516991368960?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20conversa%20de%20acolhimento." 
+               target="_blank" 
+               class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-medium text-base shadow-lg shadow-brand-600/30 flex items-center justify-center gap-3 transition-all hover:scale-[1.02]">
+              <i class="fab fa-whatsapp text-xl"></i>
+              <span>Agendar Acolhimento</span>
+            </a>
+            
+            <a href="#escuta" 
+               class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white hover:bg-brand-50 text-brand-800 border border-brand-200 font-medium text-base shadow-sm flex items-center justify-center gap-2 transition-all">
+              <i class="fas fa-headphones text-brand-500"></i>
+              <span>Momento de Escuta</span>
+            </a>
+          </div>
+
+          <div class="mt-10 pt-8 border-t border-brand-100 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-slate-500 font-medium">
+            <div class="flex items-center gap-2">
+              <i class="fas fa-shield-alt text-brand-500"></i>
+              <span>Sigilo & Ética Profissional</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-heart text-brand-500"></i>
+              <span>Equipe Multidisciplinar</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-map-marker-alt text-brand-500"></i>
+              <span>Atendimento Presencial e Online</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Círculo de Respiração Guiada com Som Relaxante -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-brand-100/80 relative text-center">
+            <div class="relative w-44 h-44 mx-auto mb-6 flex items-center justify-center">
+              <div class="absolute inset-0 rounded-full bg-brand-100/60 animate-breathe"></div>
+              <div class="w-32 h-32 rounded-full bg-gradient-to-tr from-brand-600 via-brand-500 to-sky-400 flex flex-col items-center justify-center text-white shadow-inner p-3 relative z-10">
+                <img src="logo.png" 
+                     alt="Logo Ternamente" 
+                     class="w-12 h-12 rounded-full object-contain bg-white/95 p-1 shadow-sm mb-1.5"
+                     onerror="this.style.display='none'; document.getElementById('breatheIconFallback').classList.remove('hidden');">
+                <i id="breatheIconFallback" class="hidden fas fa-heart text-2xl mb-1 text-sky-100"></i>
+                <span id="breathText" class="text-xs font-semibold uppercase tracking-wider">Inspire...</span>
+              </div>
+            </div>
+
+            <h3 class="font-display font-semibold text-lg text-slate-800 mb-2">Faça uma pausa de 10 segundos</h3>
+            <p class="text-xs text-slate-500 leading-relaxed mb-5">
+              Sinta o peso do dia se desmanchar. Aqui é um lugar onde você pode desacelerar e ser você mesmo.
+            </p>
+
+            <button id="breatheToggleBtn" class="text-xs font-semibold px-5 py-2.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200 hover:bg-brand-100 transition-colors inline-flex items-center gap-2">
+              <i class="fas fa-play text-[10px]"></i>
+              <span>Iniciar Ciclo de Respiração</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SOBRE & PSICÓLOGA ==================== -->
+  <section id="sobre" class="py-20 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+          Nossa Essência
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-3 mb-4">
+          Cuidado humano, singularidade e empatia
+        </h2>
+        <p class="text-slate-600 text-base leading-relaxed">
+          A Ternamente nasceu do desejo de unir ciência clínica e calor humano. Cada indivíduo carrega uma história que merece ser compreendida com zelo, paciência e respeito.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+        
+        <div class="lg:col-span-6 bg-gradient-to-br from-brand-50/60 to-white rounded-3xl p-8 sm:p-10 border border-brand-100 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center text-xl mb-6">
+              <i class="fas fa-hand-holding-heart"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-slate-800 mb-4">
+              Por que a Ternamente existe?
+            </h3>
+            <p class="text-slate-600 mb-4 leading-relaxed text-sm sm:text-base">
+              Acreditamos que a saúde mental e o desenvolvimento integral não acontecem isoladamente. Por isso, consolidamos um ecossistema com psicologia, neurociência, pedagogia e arte, criando um caminho contínuo de suporte para a infância, adolescência, maturidade e envelhecimento.
+            </p>
+            <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+              Nosso compromisso é ser um porto seguro: um ambiente livre de julgamentos, onde dúvidas se tornam caminhos e vulnerabilidades se transformam em força vital.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mt-8 pt-6 border-t border-brand-200/60">
+            <div class="flex items-start gap-3">
+              <i class="fas fa-check-circle text-brand-500 mt-1"></i>
+              <div>
+                <h4 class="font-bold text-slate-800 text-sm">Escuta Ativa</h4>
+                <p class="text-xs text-slate-500">Ouvir com presença e alma.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i class="fas fa-check-circle text-brand-500 mt-1"></i>
+              <div>
+                <h4 class="font-bold text-slate-800 text-sm">Cuidado Global</h4>
+                <p class="text-xs text-slate-500">Mente, corpo e relações.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white rounded-3xl p-8 sm:p-10 border border-sky-100 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-6">
+              <div class="relative flex-shrink-0">
+                <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl overflow-hidden shadow-lg border-4 border-white bg-brand-100 relative">
+                  <img src="camila.jpg.jpeg" 
+                       alt="Psicóloga Camila Castro - Responsável Técnica" 
+                       class="w-full h-full object-cover"
+                       onerror="this.src='https://placehold.co/400x400/e0f2fe/0369a1?text=Psicologa+Camila'">
+                </div>
+                <span class="absolute -bottom-2 -right-2 bg-brand-600 text-white p-2 rounded-full shadow-md text-xs" title="Profissional Certificada">
+                  <i class="fas fa-certificate"></i>
+                </span>
+              </div>
+
+              <div class="text-center sm:text-left">
+                <span class="text-xs font-semibold text-brand-600 uppercase tracking-wider">Responsável</span>
+                <h3 class="font-display text-2xl font-bold text-slate-800">Camila Castro</h3>
+                <p class="text-xs font-medium text-slate-500 mt-0.5">Psicóloga Clínica</p>
+                <div class="inline-block mt-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+                  CRP 06/108347
+                </div>
+              </div>
+            </div>
+
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+              "Com dedicação voltada à compreensão dos processos subjetivos e ao acolhimento terapêutico, atuo auxiliando jovens e adultos na redescoberta de seu bem-estar, autonomia e propósito."
+            </p>
+
+            <div class="space-y-2 mt-4">
+              <div class="text-xs font-bold uppercase text-slate-400 tracking-wider">Áreas de Ênfase Terapêutica</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-medium border border-brand-100">Psicoterapia Individual</span>
+                <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-medium border border-brand-100">Avaliação Psicológica</span>
+                <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-medium border border-brand-100">Abordagem Fenomenológica-Existencial</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-slate-500 italic">"O acolhimento é o primeiro passo para a cura."</span>
+            <a href="https://wa.me/5516991368960?text=Ol%C3%A1%20Camila,%20gostaria%20de%20conversar%20sobre%20atendimento." target="_blank" class="text-brand-600 hover:text-brand-700 text-xs font-bold flex items-center gap-1">
+              Falar com a Camila <i class="fas fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ÁREAS DE ATUAÇÃO ==================== -->
+  <section id="atuacao" class="py-20 bg-gradient-to-b from-softBg via-brand-50/40 to-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-white px-3 py-1 rounded-full border border-brand-200 shadow-sm">
+          Apoio Integrado
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-3 mb-4">
+          Nossas Especialidades & Atuação
+        </h2>
+        <p class="text-slate-600 text-base">
+          Inspirados no catálogo multidisciplinar Ternamente: unimos diferentes saberes para potencializar o desenvolvimento humano em cada fase.
+        </p>
+      </div>
+
+      <!-- Especialidades Clínicas -->
+      <div class="mb-14">
+        <h3 class="text-xs font-bold tracking-widest text-slate-400 uppercase text-center mb-8">
+          Especialidades Clínicas
+        </h3>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="bg-white p-6 rounded-2xl shadow-card border border-brand-100 text-center hover:shadow-lg transition-all group">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-red-50 text-red-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+              <i class="fas fa-apple-alt"></i>
+            </div>
+            <h4 class="font-display font-bold text-slate-800 text-lg mb-1">Nutrição</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Relação saudável com o alimento, saúde intestinal e suporte nutricional integrado.
+            </p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow-card border border-brand-100 text-center hover:shadow-lg transition-all group">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-amber-50 text-amber-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+              <i class="fas fa-puzzle-piece"></i>
+            </div>
+            <h4 class="font-display font-bold text-slate-800 text-lg mb-1">Neuropsicopedagogia</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Estimulação cognitiva, superação de dificuldades e aprendizagem significativa.
+            </p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow-card border border-brand-100 text-center hover:shadow-lg transition-all group">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+              <i class="fas fa-brain"></i>
+            </div>
+            <h4 class="font-display font-bold text-slate-800 text-lg mb-1">Neuropsicologia</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Avaliação de funções executivas, memória, atenção e diagnóstico diferencial.
+            </p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow-card border border-brand-100 text-center hover:shadow-lg transition-all group">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-sky-50 text-sky-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+              <i class="fas fa-comments"></i>
+            </div>
+            <h4 class="font-display font-bold text-slate-800 text-lg mb-1">Psicologia</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Psicoterapia com escuta qualificada para ressignificar dores e expandir potências.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fases da Vida -->
+      <div class="mb-14 bg-white/70 backdrop-blur-sm rounded-3xl p-8 border border-brand-100">
+        <h3 class="text-xs font-bold tracking-widest text-slate-400 uppercase text-center mb-8">
+          Acompanhamento para Cada Fase
+        </h3>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 text-center">
+          <div class="p-4 rounded-2xl hover:bg-brand-50 transition-colors">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-brand-100/70 text-brand-700 flex items-center justify-center text-xl">
+              <i class="fas fa-baby"></i>
+            </div>
+            <h5 class="font-bold text-slate-800 text-sm">Infantil</h5>
+            <p class="text-[11px] text-slate-500 mt-1">Ludoterapia e desenvolvimento</p>
+          </div>
+
+          <div class="p-4 rounded-2xl hover:bg-brand-50 transition-colors">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-brand-100/70 text-brand-700 flex items-center justify-center text-xl">
+              <i class="fas fa-user-graduate"></i>
+            </div>
+            <h5 class="font-bold text-slate-800 text-sm">Adolescentes</h5>
+            <p class="text-[11px] text-slate-500 mt-1">Identidade, emoções e futuro</p>
+          </div>
+
+          <div class="p-4 rounded-2xl hover:bg-brand-50 transition-colors">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-brand-100/70 text-brand-700 flex items-center justify-center text-xl">
+              <i class="fas fa-user"></i>
+            </div>
+            <h5 class="font-bold text-slate-800 text-sm">Adultos</h5>
+            <p class="text-[11px] text-slate-500 mt-1">Autonomia, estresse e ansiedade</p>
+          </div>
+
+          <div class="p-4 rounded-2xl hover:bg-brand-50 transition-colors">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-brand-100/70 text-brand-700 flex items-center justify-center text-xl">
+              <i class="fas fa-user-friends"></i>
+            </div>
+            <h5 class="font-bold text-slate-800 text-sm">Casais</h5>
+            <p class="text-[11px] text-slate-500 mt-1">Diálogo, reconexão e limites</p>
+          </div>
+
+          <div class="p-4 rounded-2xl hover:bg-brand-50 transition-colors col-span-2 sm:col-span-1">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-brand-100/70 text-brand-700 flex items-center justify-center text-xl">
+              <i class="fas fa-hands-helping"></i>
+            </div>
+            <h5 class="font-bold text-slate-800 text-sm">Idosos</h5>
+            <p class="text-[11px] text-slate-500 mt-1">Memória, acolhimento e vitalidade</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Oficinas e Suporte Complementar (Frente Azul e Verso Branco) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        
+        <!-- 1. João Vitor Malta -->
+        <div class="flip-card-container cursor-pointer select-none group">
+          <div class="flip-card-inner">
+            <!-- Frente Azul -->
+            <div class="flip-front bg-gradient-to-br from-brand-900 to-brand-800 text-white p-5 rounded-2xl shadow-card flex flex-col justify-between">
+              <div>
+                <div class="w-9 h-9 rounded-xl bg-white/10 text-brand-300 flex items-center justify-center text-sm mb-2.5">
+                  <i class="fas fa-atom"></i>
+                </div>
+                <h4 class="font-display font-semibold text-base mb-1">Apoio em Exatas</h4>
+                <p class="text-xs text-brand-100 leading-snug">
+                  Física, Química e Matemática com método dinâmico e online.
+                </p>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-brand-300 pt-2 border-t border-white/10">
+                <span>Toque para ver o professor</span>
+                <i class="fas fa-sync-alt text-[10px] group-hover:rotate-180 transition-transform"></i>
+              </div>
+            </div>
+            <!-- Verso Branco -->
+            <div class="flip-back bg-white text-slate-800 p-5 rounded-2xl border border-brand-200 shadow-card flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-0.5">
+                  <h4 class="font-display font-bold text-slate-800 text-sm">João Vitor Malta</h4>
+                  <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-brand-50 text-brand-700">Online</span>
+                </div>
+                <p class="text-[11px] font-semibold text-brand-600 mb-1.5">Física, Química e Matemática</p>
+                <div class="text-[10px] text-slate-400 font-medium mb-1">Público: 06 aos 30 anos</div>
+                <p class="text-[11px] text-slate-600 leading-relaxed">
+                  Aulas e suporte online focados no desenvolvimento do raciocínio lógico e superação de dificuldades.
+                </p>
+              </div>
+              <div class="text-[10px] font-semibold text-brand-600 flex items-center justify-between pt-1.5 border-t border-slate-100">
+                <span>Voltar ao serviço</span>
+                <i class="fas fa-undo text-[9px]"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Ana Clara Estevam -->
+        <div class="flip-card-container cursor-pointer select-none group">
+          <div class="flip-card-inner">
+            <!-- Frente Azul -->
+            <div class="flip-front bg-gradient-to-br from-brand-900 to-brand-800 text-white p-5 rounded-2xl shadow-card flex flex-col justify-between">
+              <div>
+                <div class="w-9 h-9 rounded-xl bg-white/10 text-brand-300 flex items-center justify-center text-sm mb-2.5">
+                  <i class="fas fa-couch"></i>
+                </div>
+                <h4 class="font-display font-semibold text-base mb-1">Psicanálise</h4>
+                <p class="text-xs text-brand-100 leading-snug">
+                  Investigação do inconsciente, escuta atenta e elaboração psíquica profunda.
+                </p>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-brand-300 pt-2 border-t border-white/10">
+                <span>Toque para ver a profissional</span>
+                <i class="fas fa-sync-alt text-[10px] group-hover:rotate-180 transition-transform"></i>
+              </div>
+            </div>
+            <!-- Verso Branco -->
+            <div class="flip-back bg-white text-slate-800 p-5 rounded-2xl border border-brand-200 shadow-card flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-0.5">
+                  <h4 class="font-display font-bold text-slate-800 text-sm">Ana Clara Estevam</h4>
+                  <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">06/195293</span>
+                </div>
+                <p class="text-[11px] font-semibold text-brand-600 mb-1.5">Psicóloga Clínica • Psicanálise</p>
+                <div class="text-[10px] text-slate-400 font-medium mb-1">Público: 04 aos 75 anos</div>
+                <p class="text-[11px] text-slate-600 leading-relaxed">
+                  Espaço de escuta sensível para autoconhecimento e elaboração de conflitos subjetivos da infância à maturidade.
+                </p>
+              </div>
+              <div class="text-[10px] font-semibold text-brand-600 flex items-center justify-between pt-1.5 border-t border-slate-100">
+                <span>Voltar ao serviço</span>
+                <i class="fas fa-undo text-[9px]"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Gabriela Ferreira -->
+        <div class="flip-card-container cursor-pointer select-none group">
+          <div class="flip-card-inner">
+            <!-- Frente Azul -->
+            <div class="flip-front bg-gradient-to-br from-brand-900 to-brand-800 text-white p-5 rounded-2xl shadow-card flex flex-col justify-between">
+              <div>
+                <div class="w-9 h-9 rounded-xl bg-white/10 text-brand-300 flex items-center justify-center text-sm mb-2.5">
+                  <i class="fas fa-brain"></i>
+                </div>
+                <h4 class="font-display font-semibold text-base mb-1">TCC & Contextuais</h4>
+                <p class="text-xs text-brand-100 leading-snug">
+                  Reestruturação de pensamentos, regulação emocional e estratégias práticas.
+                </p>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-brand-300 pt-2 border-t border-white/10">
+                <span>Toque para ver a profissional</span>
+                <i class="fas fa-sync-alt text-[10px] group-hover:rotate-180 transition-transform"></i>
+              </div>
+            </div>
+            <!-- Verso Branco -->
+            <div class="flip-back bg-white text-slate-800 p-5 rounded-2xl border border-brand-200 shadow-card flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-0.5">
+                  <h4 class="font-display font-bold text-slate-800 text-sm">Gabriela Ferreira</h4>
+                  <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">06/190033</span>
+                </div>
+                <p class="text-[11px] font-semibold text-brand-600 mb-1.5">Psicóloga Clínica • TCC</p>
+                <div class="text-[10px] text-slate-400 font-medium mb-1">Público: 12 aos 55 anos</div>
+                <p class="text-[11px] text-slate-600 leading-relaxed">
+                  Terapia Cognitivo-Comportamental com foco em manejo de ansiedade, regulação da rotina e equilíbrio emocional.
+                </p>
+              </div>
+              <div class="text-[10px] font-semibold text-brand-600 flex items-center justify-between pt-1.5 border-t border-slate-100">
+                <span>Voltar ao serviço</span>
+                <i class="fas fa-undo text-[9px]"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Ariane Piacezzi -->
+        <div class="flip-card-container cursor-pointer select-none group">
+          <div class="flip-card-inner">
+            <!-- Frente Azul -->
+            <div class="flip-front bg-gradient-to-br from-brand-900 to-brand-800 text-white p-5 rounded-2xl shadow-card flex flex-col justify-between">
+              <div>
+                <div class="w-9 h-9 rounded-xl bg-white/10 text-brand-300 flex items-center justify-center text-sm mb-2.5">
+                  <i class="fas fa-apple-alt"></i>
+                </div>
+                <h4 class="font-display font-semibold text-base mb-1">Nutrição Clínica</h4>
+                <p class="text-xs text-brand-100 leading-snug">
+                  Cuidado integral com foco materno-infantil e envelhecimento saudável.
+                </p>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-brand-300 pt-2 border-t border-white/10">
+                <span>Toque para ver a profissional</span>
+                <i class="fas fa-sync-alt text-[10px] group-hover:rotate-180 transition-transform"></i>
+              </div>
+            </div>
+            <!-- Verso Branco -->
+            <div class="flip-back bg-white text-slate-800 p-5 rounded-2xl border border-brand-200 shadow-card flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-0.5">
+                  <h4 class="font-display font-bold text-slate-800 text-sm">Ariane Piacezzi</h4>
+                  <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">CRN-3 34999</span>
+                </div>
+                <p class="text-[11px] font-semibold text-brand-600 mb-1.5">Nutricionista Especialista</p>
+                <div class="text-[10px] text-slate-400 font-medium mb-1">Público: 15 aos 50 anos</div>
+                <p class="text-[11px] text-slate-600 leading-relaxed">
+                  Especializada em Materno-Infantil e Gerontologia, promovendo hábitos conscientes e bem-estar integral.
+                </p>
+              </div>
+              <div class="text-[10px] font-semibold text-brand-600 flex items-center justify-between pt-1.5 border-t border-slate-100">
+                <span>Voltar ao serviço</span>
+                <i class="fas fa-undo text-[9px]"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Carolina Couto -->
+        <div class="flip-card-container cursor-pointer select-none group">
+          <div class="flip-card-inner">
+            <!-- Frente Azul -->
+            <div class="flip-front bg-gradient-to-br from-brand-900 to-brand-800 text-white p-5 rounded-2xl shadow-card flex flex-col justify-between">
+              <div>
+                <div class="w-9 h-9 rounded-xl bg-white/10 text-brand-300 flex items-center justify-center text-sm mb-2.5">
+                  <i class="fas fa-music"></i>
+                </div>
+                <h4 class="font-display font-semibold text-base mb-1">Aula de Piano</h4>
+                <p class="text-xs text-brand-100 leading-snug">
+                  Sensibilidade musical, expressão e estimulação motora e rítmica.
+                </p>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-brand-300 pt-2 border-t border-white/10">
+                <span>Toque para ver a profissional</span>
+                <i class="fas fa-sync-alt text-[10px] group-hover:rotate-180 transition-transform"></i>
+              </div>
+            </div>
+            <!-- Verso Branco -->
+            <div class="flip-back bg-white text-slate-800 p-5 rounded-2xl border border-brand-200 shadow-card flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-0.5">
+                  <h4 class="font-display font-bold text-slate-800 text-sm">Carolina Couto</h4>
+                  <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-brand-50 text-brand-700">Musical</span>
+                </div>
+                <p class="text-[11px] font-semibold text-brand-600 mb-1.5">Professora de Piano</p>
+                <div class="text-[10px] text-slate-400 font-medium mb-1">Público: 05 aos 12 anos</div>
+                <p class="text-[11px] text-slate-600 leading-relaxed">
+                  Musicalização infantil lúdica e sensível, desenvolvendo motricidade fina, ritmo e expressão artística.
+                </p>
+              </div>
+              <div class="text-[10px] font-semibold text-brand-600 flex items-center justify-between pt-1.5 border-t border-slate-100">
+                <span>Voltar ao serviço</span>
+                <i class="fas fa-undo text-[9px]"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Carolina Nascimento -->
+        <div class="flip-card-container cursor-pointer select-none group">
+          <div class="flip-card-inner">
+            <!-- Frente Azul -->
+            <div class="flip-front bg-gradient-to-br from-brand-900 to-brand-800 text-white p-5 rounded-2xl shadow-card flex flex-col justify-between">
+              <div>
+                <div class="w-9 h-9 rounded-xl bg-white/10 text-brand-300 flex items-center justify-center text-sm mb-2.5">
+                  <i class="fas fa-compass"></i>
+                </div>
+                <h4 class="font-display font-semibold text-base mb-1">Orientação Vocacional</h4>
+                <p class="text-xs text-brand-100 leading-snug">
+                  Clarificação de caminhos profissionais, interesses e planejamento de futuro.
+                </p>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-brand-300 pt-2 border-t border-white/10">
+                <span>Toque para ver a profissional</span>
+                <i class="fas fa-sync-alt text-[10px] group-hover:rotate-180 transition-transform"></i>
+              </div>
+            </div>
+            <!-- Verso Branco -->
+            <div class="flip-back bg-white text-slate-800 p-5 rounded-2xl border border-brand-200 shadow-card flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-0.5">
+                  <h4 class="font-display font-bold text-slate-800 text-sm">Carolina Nascimento</h4>
+                  <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">06/222922</span>
+                </div>
+                <p class="text-[11px] font-semibold text-brand-600 mb-1.5">Psicóloga Clínica</p>
+                <div class="text-[10px] text-slate-400 font-medium mb-1">Público: A partir de 15 anos</div>
+                <p class="text-[11px] text-slate-600 leading-relaxed">
+                  Orientação vocacional e profissional para escolhas conscientes, transições de carreira e propósito de vida.
+                </p>
+              </div>
+              <div class="text-[10px] font-semibold text-brand-600 flex items-center justify-between pt-1.5 border-t border-slate-100">
+                <span>Voltar ao serviço</span>
+                <i class="fas fa-undo text-[9px]"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== MOMENTO DE ESCUTA (PLAYER COM ARQUIVOS REAIS) ==================== -->
+  <section id="escuta" class="py-20 bg-gradient-to-br from-brand-900 via-brand-800 to-navy text-white relative overflow-hidden">
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-sky-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Elemento Nativo de Áudio (Escondido) -->
+    <audio id="realAudioPlayer" preload="metadata"></audio>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-brand-300 text-xs font-semibold uppercase tracking-wider mb-3">
+          <i class="fas fa-volume-up"></i> Espaço de Descompressão
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3">
+          Momento de Escuta
+        </h2>
+        <p class="text-brand-100 text-sm sm:text-base leading-relaxed">
+          Tire alguns minutos para você. Escolha uma pílula de acolhimento e permita-se ouvir reflexões que acalmam os pensamentos e reconectam você consigo.
+        </p>
+      </div>
+
+      <!-- Player de Áudio Central -->
+      <div class="bg-white/10 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-white/15 shadow-2xl">
+        
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-white/10">
+          <div class="flex items-center gap-4 text-center sm:text-left">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-brand-500 to-sky-300 text-brand-950 flex items-center justify-center text-xl shadow-lg">
+              <i class="fas fa-headphones" id="playerStatusIcon"></i>
+            </div>
+            <div>
+              <span class="text-xs uppercase tracking-widest text-brand-300 font-semibold block">Reproduzindo Agora</span>
+              <h3 id="currentAudioTitle" class="font-display font-semibold text-lg text-white">
+                Pausa para Respirar: Gerenciando a Ansiedade
+              </h3>
+            </div>
+          </div>
+
+          <!-- Equalizador Visual de Ondas -->
+          <div class="flex items-end gap-1.5 h-10 px-3 py-1 bg-black/20 rounded-xl" id="soundWavesContainer">
+            <div class="w-1.5 bg-brand-400 rounded-full sound-bar h-2"></div>
+            <div class="w-1.5 bg-brand-300 rounded-full sound-bar h-2"></div>
+            <div class="w-1.5 bg-brand-400 rounded-full sound-bar h-2"></div>
+            <div class="w-1.5 bg-brand-200 rounded-full sound-bar h-2"></div>
+            <div class="w-1.5 bg-brand-400 rounded-full sound-bar h-2"></div>
+            <div class="w-1.5 bg-brand-300 rounded-full sound-bar h-2"></div>
+            <div class="w-1.5 bg-brand-200 rounded-full sound-bar h-2"></div>
+          </div>
+        </div>
+
+        <!-- Barra de Progresso Interativa -->
+        <div class="mt-6 mb-4">
+          <div class="flex justify-between text-xs text-brand-200 font-mono mb-2">
+            <span id="currentTimeDisplay">00:00</span>
+            <span id="durationDisplay">--:--</span>
+          </div>
+          <div class="w-full bg-white/20 h-2.5 rounded-full cursor-pointer overflow-hidden relative" id="progressBarContainer">
+            <div id="progressBar" class="bg-gradient-to-r from-brand-400 to-sky-300 h-full w-0 transition-all duration-100"></div>
+          </div>
+        </div>
+
+        <!-- Controles Centrais -->
+        <div class="flex items-center justify-center gap-6 mt-4">
+          <button id="prevTrackBtn" title="Anterior" class="text-brand-200 hover:text-white transition-colors text-lg p-2">
+            <i class="fas fa-step-backward"></i>
+          </button>
+          
+          <button id="masterPlayBtn" class="w-16 h-16 rounded-full bg-white text-brand-900 hover:bg-brand-100 flex items-center justify-center text-2xl shadow-xl transition-all transform hover:scale-105 active:scale-95">
+            <i class="fas fa-play ml-1" id="masterPlayIcon"></i>
+          </button>
+
+          <button id="nextTrackBtn" title="Próximo" class="text-brand-200 hover:text-white transition-colors text-lg p-2">
+            <i class="fas fa-step-forward"></i>
+          </button>
+        </div>
+
+        <!-- Lista de Faixas Disponíveis -->
+        <div class="mt-8 pt-6 border-t border-white/10">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-300 mb-3">Escolha um Tema:</h4>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            
+            <!-- Faixa 1 (audio1.mp3) -->
+            <button class="track-select-btn text-left p-3.5 rounded-xl bg-white/20 border border-brand-300 transition-all flex items-center justify-between" data-index="0">
+              <div class="flex items-center gap-3">
+                <i class="fas fa-wind text-brand-300"></i>
+                <div>
+                  <span class="block text-sm font-semibold text-white">1. Pausa para Respirar</span>
+                  <span class="text-[11px] text-brand-200">Recomeços</span>
+                </div>
+              </div>
+              <span class="text-xs text-brand-300 font-mono"><i class="fas fa-play text-[10px]"></i></span>
+            </button>
+
+            <!-- Faixa 2 (audio2.mp3) -->
+            <button class="track-select-btn text-left p-3.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-all flex items-center justify-between" data-index="1">
+              <div class="flex items-center gap-3">
+                <i class="fas fa-spa text-brand-300"></i>
+                <div>
+                  <span class="block text-sm font-semibold text-white">2. Autocuidado Real</span>
+                  <span class="text-[11px] text-brand-200">Cansaço Emocional</span>
+                </div>
+              </div>
+              <span class="text-xs text-brand-300 font-mono"><i class="fas fa-play text-[10px]"></i></span>
+            </button>
+
+            <!-- Faixa 3 (audio3.mp3) -->
+            <button class="track-select-btn text-left p-3.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-all flex items-center justify-between" data-index="2">
+              <div class="flex items-center gap-3">
+                <i class="fas fa-heart text-brand-300"></i>
+                <div>
+                  <span class="block text-sm font-semibold text-white">3. Acolher sem Julgar</span>
+                  <span class="text-[11px] text-brand-200">Ansiedade</span>
+                </div>
+              </div>
+              <span class="text-xs text-brand-300 font-mono"><i class="fas fa-play text-[10px]"></i></span>
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== VÍDEO & NOSSO ESPAÇO ==================== -->
+  <section id="espaco" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+          Tour Virtual
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-3 mb-4">
+          Conheça o Nosso Espaço
+        </h2>
+        <p class="text-slate-600 text-base">
+          Projetado para transmitir segurança, aconchego e privacidade. Uma sala de acolhimento onde cada detalhe foi pensado para você respirar em paz.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <div class="lg:col-span-7">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-brand-100 bg-slate-900 group">
+            <div class="aspect-video w-full relative">
+              <video 
+                id="tourVideo"
+                class="w-full h-full object-cover"
+                controls
+                preload="metadata"
+                poster="camila.jpg.jpeg">
+                <source src="Video apresentação.mp4" type="video/mp4">
+                Seu navegador não suporta a tag de vídeo.
+              </video>
+            </div>
+          </div>
+          <p class="text-center text-xs text-slate-400 mt-3 italic">
+            *Dê o play para assistir a uma breve apresentação da atmosfera e salas de atendimento.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 space-y-6">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-lg flex-shrink-0 border border-brand-100">
+              <i class="fas fa-couch"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-slate-800 text-base mb-1">Consultórios Climatizados e Acústicos</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Total isolamento acústico garantindo a confidencialidade absoluta das suas palavras e momentos terapêuticos.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-lg flex-shrink-0 border border-brand-100">
+              <i class="fas fa-shapes"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-slate-800 text-base mb-1">Sala de Ludoterapia & Estímulo</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Espaço lúdico equipado com materiais educativos, instrumentos musicais e recursos sensoriais para o desenvolvimento das crianças.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-lg flex-shrink-0 border border-brand-100">
+              <i class="fas fa-coffee"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-slate-800 text-base mb-1">Recepção com Chá & Acolhimento</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Ambiente sereno com música ambiente suave, aromas reconfortantes e opções de chá para acalmar a chegada.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-4">
+            <a href="https://wa.me/5516991368960?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20visita%20para%20conhecer%20o%20espa%C3%A7o%20Ternamente." target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700 bg-brand-50 px-5 py-2.5 rounded-full border border-brand-200">
+              <i class="fas fa-calendar-check"></i> Agendar uma visita presencial
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== LOCALIZAÇÃO, CONTATO & INSTAGRAM ==================== -->
+  <section id="contato" class="py-20 bg-gradient-to-b from-softBg to-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-white px-3 py-1 rounded-full border border-brand-200 shadow-sm">
+          Estamos Perto de Você
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-3 mb-4">
+          Localização & Como Chegar
+        </h2>
+        <p class="text-slate-600 text-base">
+          Fácil acesso, ambiente seguro e atendimento humanizado desde a primeira mensagem.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-card border border-brand-100">
+            <h3 class="font-display font-bold text-xl text-slate-800 mb-6">Canais de Atendimento</h3>
+            
+            <div class="space-y-4">
+              <!-- WhatsApp -->
+              <a href="https://wa.me/5516991368960?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20os%20atendimentos." target="_blank" class="flex items-center gap-4 p-3 rounded-2xl hover:bg-emerald-50 transition-colors border border-transparent hover:border-emerald-200 group">
+                <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl group-hover:scale-105 transition-transform">
+                  <i class="fab fa-whatsapp"></i>
+                </div>
+                <div>
+                  <span class="text-xs text-slate-400 font-medium">WhatsApp Clínico</span>
+                  <p class="font-bold text-slate-800 text-sm">(16) 99136-8960</p>
+                </div>
+              </a>
+
+              <!-- Instagram Oficial -->
+              <a href="https://www.instagram.com/ternamente.clinica/?igsh=ZDZmNDJ4dExpNWNx" target="_blank" class="flex items-center gap-4 p-3 rounded-2xl hover:bg-pink-50 transition-colors border border-transparent hover:border-pink-200 group">
+                <div class="w-12 h-12 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl group-hover:scale-105 transition-transform">
+                  <i class="fab fa-instagram"></i>
+                </div>
+                <div>
+                  <span class="text-xs text-slate-400 font-medium">Instagram Oficial</span>
+                  <p class="font-bold text-slate-800 text-sm">@ternamente.clinica</p>
+                </div>
+              </a>
+
+              <!-- E-mail Oficial -->
+              <a href="mailto:clinicaternamente@gmail.com" class="flex items-center gap-4 p-3 rounded-2xl hover:bg-sky-50 transition-colors border border-transparent hover:border-sky-200 group">
+                <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl group-hover:scale-105 transition-transform">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                  <span class="text-xs text-slate-400 font-medium">E-mail</span>
+                  <p class="font-bold text-slate-800 text-sm">clinicaternamente@gmail.com</p>
+                </div>
+              </a>
+
+              <!-- Endereço -->
+              <div class="flex items-center gap-4 p-3 rounded-2xl bg-brand-50/50 border border-brand-100">
+                <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center text-xl">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                  <span class="text-xs text-slate-400 font-medium">Endereço</span>
+                  <p class="font-semibold text-slate-800 text-sm">Rua Marechal Deodoro, 2192</p>
+                  <p class="text-xs text-slate-500">Centro - Franca/SP</p>
+                </div>
+              </div>
+
+              <!-- Horários -->
+              <div class="flex items-center gap-4 p-3 rounded-2xl bg-slate-50">
+                <div class="w-12 h-12 rounded-xl bg-slate-200 text-slate-600 flex items-center justify-center text-lg">
+                  <i class="far fa-clock"></i>
+                </div>
+                <div>
+                  <span class="text-xs text-slate-400 font-medium">Horários de Atendimento</span>
+                  <p class="font-semibold text-slate-700 text-sm">Segunda a Sexta: 08h às 20h</p>
+                  <p class="text-xs text-slate-500">Sábados: 08h às 13h (Com agendamento)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mini Formulário de Acolhimento -->
+          <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-card border border-brand-100">
+            <h4 class="font-display font-bold text-lg text-slate-800 mb-2">Quer que entremos em contato?</h4>
+            <p class="text-xs text-slate-500 mb-4">Deixe seus dados e retornaremos pelo WhatsApp com gentileza e discrição.</p>
+
+            <form id="contactForm" class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Seu Nome</label>
+                <input type="text" id="formName" required placeholder="Como prefere ser chamado(a)?" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-500 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp</label>
+                <input type="tel" id="formPhone" required placeholder="(16) 99999-9999" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-500 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Em que podemos ajudar?</label>
+                <select id="formService" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-500 text-sm text-slate-600">
+                  <option value="Psicoterapia">Psicoterapia</option>
+                  <option value="Atendimento Infantil">Atendimento Infantil / Ludoterapia</option>
+                  <option value="Neuropsicologia / Avaliação">Neuropsicologia ou Neuropsicopedagogia</option>
+                  <option value="Nutrição">Nutrição</option>
+                  <option value="Aulas e Desenvolvimento">Piano / Teatro / Reforço Escolar</option>
+                  <option value="Dúvida Geral">Outras informações</option>
+                </select>
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-medium text-sm transition-colors shadow-md shadow-brand-500/20 flex items-center justify-center gap-2">
+                <i class="fas fa-paper-plane text-xs"></i>
+                <span>Enviar Solicitação</span>
+              </button>
+            </form>
+
+            <div id="formSuccessMessage" class="hidden mt-4 p-3 rounded-xl bg-green-50 border border-green-200 text-green-700 text-xs text-center font-medium">
+              <i class="fas fa-check-circle mr-1"></i> Mensagem recebida! Entraremos em contato com você carinhosamente em breve.
+            </div>
+          </div>
+        </div>
+
+        <!-- Mapa Embutido -->
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="bg-white p-4 rounded-3xl shadow-card border border-brand-100 h-full flex flex-col">
+            <div class="relative w-full h-[400px] lg:h-full rounded-2xl overflow-hidden shadow-inner">
+              <iframe 
+                src="https://www.google.com/maps?q=Rua+Marechal+Deodoro,+2192+-+Centro,+Franca+-+SP&output=embed" 
+                width="100%" 
+                height="100%" 
+                style="border:0; width: 100%; min-height: 380px; border-radius: 16px;" 
+                allowfullscreen="" 
+                loading="lazy">
+              </iframe>
+            </div>
+            
+            <div class="p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+              <div class="flex items-center gap-2">
+                <i class="fas fa-parking text-brand-600"></i>
+                <span>Estacionamento</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-wheelchair text-brand-600"></i>
+                <span>Acessibilidade para cadeirantes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-brand-navy text-white pt-16 pb-12 border-t border-brand-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-brand-800/80">
+        
+        <!-- Logo e Informações no Footer -->
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="logo.png" 
+                 alt="Ternamente" 
+                 class="h-12 w-auto object-contain rounded-full shadow-sm"
+                 onerror="this.style.display='none';">
+            <div>
+              <span class="block font-display font-semibold text-xl text-white leading-none">ternamente</span>
+              <span class="block text-[10px] tracking-widest uppercase text-brand-300">espaço multidisciplinar</span>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-brand-100/80 leading-relaxed max-w-sm mb-4">
+            Excelência, acolhimento e desenvolvimento para cada momento da sua jornada. Um compromisso contínuo com sua saúde e seu equilíbrio emocional.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="https://www.instagram.com/ternamente.clinica/?igsh=ZDZmNDJ4dExpNWNx" target="_blank" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-500 text-white flex items-center justify-center transition-colors" title="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://wa.me/5516991368960?text=Ol%C3%A1!%20Gostaria%20de%20atendimento." target="_blank" class="w-9 h-9 rounded-full bg-white/10 hover:bg-emerald-500 text-white flex items-center justify-center transition-colors" title="WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="font-display font-semibold text-sm uppercase tracking-wider text-brand-300 mb-4">Navegação</h4>
+          <ul class="space-y-2 text-xs text-brand-100/70">
+            <li><a href="#inicio" class="hover:text-white transition-colors">Início</a></li>
+            <li><a href="#sobre" class="hover:text-white transition-colors">Sobre a Clínica</a></li>
+            <li><a href="#atuacao" class="hover:text-white transition-colors">Áreas de Atuação</a></li>
+            <li><a href="#escuta" class="hover:text-white transition-colors">Momento de Escuta</a></li>
+            <li><a href="#espaco" class="hover:text-white transition-colors">O Nosso Espaço</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="font-display font-semibold text-sm uppercase tracking-wider text-brand-300 mb-4">Ética & Sigilo</h4>
+          <p class="text-xs text-brand-100/70 leading-relaxed mb-3">
+            O exercício da psicologia é pautado no Código de Ética Profissional do Psicólogo (CFP). Todas as informações compartilhadas em atendimento são estritamente confidenciais.
+          </p>
+          <p class="text-[11px] text-brand-300/60 leading-tight">
+            *Em caso de crise ou ideação suicida, ligue para o CVV (Centro de Valorização da Vida) no número 188 (ligação gratuita 24h).
+          </p>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-brand-300/60 gap-4">
+        <div>
+          &copy; <span id="currentYear"></span> Ternamente Espaço Multidisciplinar. Todos os direitos reservados.
+        </div>
+        <div class="flex items-center gap-1 text-brand-200">
+          <span>Feito com</span>
+          <i class="fas fa-heart text-sky-400 text-[10px]"></i>
+          <span>e ternura</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== BOTÃO FLUTUANTE DE WHATSAPP ==================== -->
+  <a href="https://wa.me/5516991368960?text=Ol%C3%A1!%20Estou%20no%20site%20da%20Ternamente%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." 
+     target="_blank" 
+     aria-label="Falar no WhatsApp"
+     class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center text-2xl shadow-floating transition-all transform hover:scale-110 active:scale-95 group">
+    <i class="fab fa-whatsapp"></i>
+    <span class="absolute right-16 bg-slate-900 text-white text-xs px-3 py-1.5 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md">
+      Precisa de ajuda? Fale conosco!
+    </span>
+  </a>
+
+  <!-- ==================== JAVASCRIPT: INTERAÇÕES, ÁUDIO E RESPIRAÇÃO ==================== -->
+  <script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Alternar Giro dos Cartões no Clique ou Toque
+    document.querySelectorAll('.flip-card-container').forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('is-flipped');
+      });
+    });
+
+    // Menu Mobile Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        menuIcon.classList.replace('fa-bars', 'fa-times');
+      } else {
+        mobileMenu.classList.add('hidden');
+        menuIcon.classList.replace('fa-times', 'fa-bars');
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIcon.classList.replace('fa-times', 'fa-bars');
+      });
+    });
+
+    // ==================== RESPIRAÇÃO GUIADA COM SOM RELAXANTE ====================
+    let isBreathingActive = false;
+    let breathInterval = null;
+    const breathText = document.getElementById('breathText');
+    const breatheToggleBtn = document.getElementById('breatheToggleBtn');
+
+    // Gerador de Som Relaxante (432Hz - Frequência Harmônica Suave)
+    let breatheAudioCtx = null;
+    let breatheOscillator = null;
+    let breatheGainNode = null;
+
+    function playRelaxingTone() {
+      try {
+        if (!breatheAudioCtx) {
+          breatheAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (breatheAudioCtx.state === 'suspended') {
+          breatheAudioCtx.resume();
+        }
+
+        breatheOscillator = breatheAudioCtx.createOscillator();
+        breatheGainNode = breatheAudioCtx.createGain();
+
+        breatheOscillator.type = 'sine';
+        breatheOscillator.frequency.setValueAtTime(432, breatheAudioCtx.currentTime); // Frequência harmônica calmante
+
+        // Fade-in confortável e volume bem suave
+        breatheGainNode.gain.setValueAtTime(0.0001, breatheAudioCtx.currentTime);
+        breatheGainNode.gain.exponentialRampToValueAtTime(0.05, breatheAudioCtx.currentTime + 2);
+
+        breatheOscillator.connect(breatheGainNode);
+        breatheGainNode.connect(breatheAudioCtx.destination);
+        breatheOscillator.start();
+      } catch (e) {
+        console.log("Áudio relaxante em repouso:", e);
+      }
+    }
+
+    function stopRelaxingTone() {
+      if (breatheOscillator && breatheGainNode) {
+        try {
+          breatheGainNode.gain.exponentialRampToValueAtTime(0.0001, breatheAudioCtx.currentTime + 0.6);
+          setTimeout(() => {
+            if (breatheOscillator) {
+              breatheOscillator.stop();
+              breatheOscillator.disconnect();
+              breatheOscillator = null;
+            }
+          }, 600);
+        } catch (e) {
+          breatheOscillator = null;
+        }
+      }
+    }
+
+    function runBreathingCycle() {
+      breathText.textContent = "Inspire...";
+      setTimeout(() => {
+        if (!isBreathingActive) return;
+        breathText.textContent = "Segure...";
+        setTimeout(() => {
+          if (!isBreathingActive) return;
+          breathText.textContent = "Expire calmamente...";
+        }, 2000);
+      }, 4000);
+    }
+
+    breatheToggleBtn.addEventListener('click', () => {
+      if (!isBreathingActive) {
+        isBreathingActive = true;
+        breatheToggleBtn.innerHTML = '<i class="fas fa-pause text-[10px]"></i><span>Pausar Respiração</span>';
+        breatheToggleBtn.classList.replace('bg-brand-50', 'bg-brand-200');
+        playRelaxingTone();
+        runBreathingCycle();
+        breathInterval = setInterval(runBreathingCycle, 10000);
+      } else {
+        isBreathingActive = false;
+        clearInterval(breathInterval);
+        stopRelaxingTone();
+        breathText.textContent = "Inspire...";
+        breatheToggleBtn.innerHTML = '<i class="fas fa-play text-[10px]"></i><span>Iniciar Ciclo de Respiração</span>';
+        breatheToggleBtn.classList.replace('bg-brand-200', 'bg-brand-50');
+      }
+    });
+
+    // ==================== PLAYER DE ÁUDIO REAL (HTML5 AUDIO) ====================
+    const tracks = [
+      { 
+        title: "Pausa para Respirar: Gerenciando a Ansiedade", 
+        file: "audio1.mp3" 
+      },
+      { 
+        title: "O Peso do Autocuidado na Rotina Moderna", 
+        file: "audio2.mp3" 
+      },
+      { 
+        title: "Acolhendo suas Emoções sem Julgamento", 
+        file: "audio3.mp3" 
+      }
+    ];
+
+    const audioPlayer = document.getElementById('realAudioPlayer');
+    const currentAudioTitle = document.getElementById('currentAudioTitle');
+    const currentTimeDisplay = document.getElementById('currentTimeDisplay');
+    const durationDisplay = document.getElementById('durationDisplay');
+    const progressBar = document.getElementById('progressBar');
+    const masterPlayBtn = document.getElementById('masterPlayBtn');
+    const masterPlayIcon = document.getElementById('masterPlayIcon');
+    const soundBars = document.querySelectorAll('.sound-bar');
+    const trackButtons = document.querySelectorAll('.track-select-btn');
+
+    let currentTrackIndex = 0;
+    let waveAnimInterval = null;
+
+    function formatTime(secs) {
+      if (isNaN(secs) || secs === Infinity) return "00:00";
+      const m = Math.floor(secs / 60).toString().padStart(2, '0');
+      const s = Math.floor(secs % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function animateSoundBars(active) {
+      if (active) {
+        if (!waveAnimInterval) {
+          waveAnimInterval = setInterval(() => {
+            soundBars.forEach(bar => {
+              const rand = Math.floor(Math.random() * 26) + 8;
+              bar.style.height = `${rand}px`;
+            });
+          }, 150);
+        }
+      } else {
+        clearInterval(waveAnimInterval);
+        waveAnimInterval = null;
+        soundBars.forEach(bar => bar.style.height = '6px');
+      }
+    }
+
+    function loadTrack(index, autoPlay = false) {
+      currentTrackIndex = index;
+      const track = tracks[currentTrackIndex];
+      audioPlayer.src = track.file;
+      currentAudioTitle.textContent = track.title;
+      progressBar.style.width = '0%';
+      currentTimeDisplay.textContent = "00:00";
+
+      trackButtons.forEach((btn, i) => {
+        if (i === currentTrackIndex) {
+          btn.classList.add('bg-white/20', 'border-brand-300');
+          btn.classList.remove('bg-white/5');
+        } else {
+          btn.classList.remove('bg-white/20', 'border-brand-300');
+          btn.classList.add('bg-white/5');
+        }
+      });
+
+      if (autoPlay) {
+        audioPlayer.play().catch(e => console.log("Aguardando interação:", e));
+      }
+    }
+
+    loadTrack(0, false);
+
+    audioPlayer.addEventListener('loadedmetadata', () => {
+      durationDisplay.textContent = formatTime(audioPlayer.duration);
+    });
+
+    audioPlayer.addEventListener('timeupdate', () => {
+      if (!isNaN(audioPlayer.duration)) {
+        currentTimeDisplay.textContent = formatTime(audioPlayer.currentTime);
+        const percent = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+        progressBar.style.width = `${percent}%`;
+      }
+    });
+
+    audioPlayer.addEventListener('play', () => {
+      masterPlayIcon.classList.replace('fa-play', 'fa-pause');
+      masterPlayIcon.classList.remove('ml-1');
+      animateSoundBars(true);
+    });
+
+    audioPlayer.addEventListener('pause', () => {
+      masterPlayIcon.classList.replace('fa-pause', 'fa-play');
+      masterPlayIcon.classList.add('ml-1');
+      animateSoundBars(false);
+    });
+
+    audioPlayer.addEventListener('ended', () => {
+      nextTrack();
+    });
+
+    masterPlayBtn.addEventListener('click', () => {
+      if (audioPlayer.paused) {
+        audioPlayer.play().catch(e => console.log("Aguardando ação:", e));
+      } else {
+        audioPlayer.pause();
+      }
+    });
+
+    function nextTrack() {
+      const nextIdx = (currentTrackIndex + 1) % tracks.length;
+      loadTrack(nextIdx, true);
+    }
+
+    function prevTrack() {
+      const prevIdx = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+      loadTrack(prevIdx, true);
+    }
+
+    document.getElementById('nextTrackBtn').addEventListener('click', nextTrack);
+    document.getElementById('prevTrackBtn').addEventListener('click', prevTrack);
+
+    trackButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-index'), 10);
+        loadTrack(idx, true);
+      });
+    });
+
+    document.getElementById('progressBarContainer').addEventListener('click', (e) => {
+      const container = e.currentTarget;
+      const rect = container.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const percent = clickX / rect.width;
+      
+      if (!isNaN(audioPlayer.duration)) {
+        audioPlayer.currentTime = percent * audioPlayer.duration;
+      }
+    });
+
+    // ==================== FORMULÁRIO DE CONTATO ====================
+    const contactForm = document.getElementById('contactForm');
+    const formSuccessMessage = document.getElementById('formSuccessMessage');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('formName').value;
+      const service = document.getElementById('formService').value;
+
+      formSuccessMessage.classList.remove('hidden');
+      contactForm.reset();
+
+      setTimeout(() => {
+        const textMsg = encodeURIComponent(`Olá! Meu nome é ${name}. Gostaria de informações sobre ${service} na Ternamente.`);
+        window.open(`https://wa.me/5516991368960?text=${textMsg}`, '_blank');
+      }, 1200);
+    });
+  </script>
+</body>
+</html>
